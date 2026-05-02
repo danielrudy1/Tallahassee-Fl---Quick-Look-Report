@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tallahassee, FL &ndash; Tap Water Quality | TownWaterCheck Quick Look Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Source Sans 3','Segoe UI',Arial,sans-serif; background:#dde6ef; color:#1e2a35; font-size:15px; line-height:1.75; }
+    h1,h2,h3,h4 { font-family:'Montserrat',Arial,sans-serif; }
+    .page-wrap { max-width:920px; margin:24px auto; background:#f7f9fb; border-radius:12px; overflow:hidden; box-shadow:0 8px 40px rgba(0,60,100,0.18); }
+    .header { background:linear-gradient(135deg,#004f80 0%,#006FAC 45%,#0d91cc 100%); position:relative; }
+    .header::after { content:''; display:block; height:5px; background:linear-gradient(90deg,#2BB24B,#119DD9,#2BB24B); }
+    .header-top { display:flex; align-items:center; justify-content:space-between; padding:14px 26px 10px; }
+    .report-badge { background:rgba(255,255,255,0.15); color:#c8e8f7; font-family:'Montserrat',sans-serif; font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:3px 9px; border-radius:20px; display:inline-block; }
+    .site-name { color:#2BB24B; font-family:'Montserrat',sans-serif; font-weight:800; font-size:14px; display:block; margin-top:4px; }
+    .logo-wrap { background:#ffffff; border-radius:10px; padding:6px 10px; box-shadow:0 2px 8px rgba(0,0,0,0.15); }
+    .logo-wrap img { height:54px; width:auto; }
+    .header-body { display:flex; align-items:flex-end; justify-content:space-between; padding:4px 26px 0; }
+    .header-title { flex:1; padding-bottom:18px; }
+    .header-title h1 { color:#fff; font-size:36px; font-weight:800; line-height:1.1; text-shadow:0 2px 8px rgba(0,0,0,0.25); }
+    .county { color:#a8d8f0; font-size:16px; font-weight:600; display:block; margin-top:3px; }
+    .subtitle { margin-top:8px; color:#d0edf9; font-size:13px; font-style:italic; }
+    .data-banner { background:rgba(0,0,0,0.18); padding:7px 26px; display:flex; align-items:center; gap:10px; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; color:#c8e8f7; letter-spacing:0.8px; text-transform:uppercase; border-top:1px solid rgba(255,255,255,0.1); }
+    .data-banner span { color:#2BB24B; }
+    .content { padding:26px 28px 36px; }
+    .intro-box { background:linear-gradient(135deg,#e8f6fd 60%,#d4f0e8); border:1px solid #90cce8; border-left:5px solid #2BB24B; border-radius:10px; padding:16px 20px; font-size:14px; color:#1a4a6a; line-height:1.75; margin-bottom:22px; font-style:italic; }
+    .intro-box strong { color:#004f80; font-style:normal; font-weight:700; }
+    .scorecard { background:#fff; border:1px solid #d0e4f0; border-radius:10px; padding:16px 20px; margin-bottom:24px; box-shadow:0 3px 12px rgba(0,60,100,0.07); }
+    .scorecard-title { font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; color:#006FAC; text-transform:uppercase; letter-spacing:1px; margin-bottom:12px; }
+    .scorecard-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+    .sc-item { display:flex; align-items:center; gap:8px; font-size:12px; font-family:'Montserrat',sans-serif; font-weight:600; color:#1e2a35; }
+    .sc-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
+    .sc-red   { background:#c0392b; } .sc-amber { background:#e67e22; }
+    .sc-green { background:#2BB24B; } .sc-blue  { background:#119DD9; }
+    .map-wrap { margin-bottom:28px; border-radius:12px; overflow:hidden; border:2px solid #b8d8ee; box-shadow:0 3px 14px rgba(0,80,140,0.1); }
+    .map-wrap iframe { display:block; width:100%; height:280px; border:none; }
+    .section-header { display:flex; align-items:center; gap:12px; padding:12px 18px; background:linear-gradient(90deg,#004f80,#006FAC); border-radius:10px 10px 0 0; margin-top:30px; box-shadow:0 3px 10px rgba(0,70,120,0.2); }
+    .section-icon { width:34px; height:34px; background:rgba(255,255,255,0.18); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .section-icon svg { width:18px; height:18px; }
+    .section-meta { display:flex; flex-direction:column; gap:1px; }
+    .section-num-label { color:#a8d8f0; font-family:'Montserrat',sans-serif; font-size:9px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; }
+    .section-title { color:#fff; font-family:'Montserrat',sans-serif; font-weight:700; font-size:13.5px; line-height:1.3; }
+    .verdict { display:flex; align-items:center; gap:10px; padding:9px 18px; font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; letter-spacing:0.3px; }
+    .verdict-red   { background:#c0392b; color:#fff; } .verdict-amber { background:#e67e22; color:#fff; }
+    .verdict-green { background:#2BB24B; color:#fff; } .verdict-blue  { background:#119DD9; color:#fff; }
+    .verdict-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.7); flex-shrink:0; }
+    .card { background:#fff; border:1px solid #d8e8f2; border-top:none; border-radius:0 0 10px 10px; padding:20px 22px; font-size:14px; line-height:1.8; color:#1e2a35; box-shadow:0 4px 16px rgba(0,60,100,0.07); margin-bottom:4px; }
+    .card p { margin-bottom:13px; } .card p:last-child { margin-bottom:0; }
+    .card ul { padding-left:20px; margin-bottom:13px; } .card ul li { margin-bottom:6px; }
+    .stat-row { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0; }
+    .stat-card { flex:1; min-width:130px; border-radius:10px; padding:14px 16px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.08); }
+    .stat-value { font-family:'Montserrat',sans-serif; font-size:28px; font-weight:800; line-height:1.1; }
+    .stat-label { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; margin-top:4px; opacity:.85; }
+    .stat-sub   { font-size:11px; margin-top:5px; opacity:.7; line-height:1.4; }
+    .stat-red   { background:#fff0ef; color:#b92d20; border:1.5px solid #f5b4ae; }
+    .stat-amber { background:#fff8ec; color:#955d00; border:1.5px solid #f5d08a; }
+    .stat-green { background:#edfaf2; color:#1a7a35; border:1.5px solid #8fdba8; }
+    .stat-blue  { background:#e8f6fd; color:#004f80; border:1.5px solid #90cce8; }
+    .risk-bar-group { margin:16px 0; display:flex; flex-direction:column; gap:18px; }
+    .risk-bar-header { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; }
+    .risk-bar-name { font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; color:#1e2a35; }
+    .risk-bar-values { font-size:11px; color:#888; }
+    .risk-bar-track { height:14px; background:#e8eef4; border-radius:7px; position:relative; }
+    .risk-bar-fill { height:100%; border-radius:7px; }
+    .risk-bar-fill.exceed   { background:linear-gradient(90deg,#e74c3c,#c0392b); }
+    .risk-bar-fill.at-limit { background:linear-gradient(90deg,#f39c12,#e67e22); }
+    .risk-bar-fill.below    { background:linear-gradient(90deg,#2ecc71,#27ae60); }
+    .risk-bar-mcl { position:absolute; top:-3px; bottom:-3px; width:2px; background:#c0392b; border-radius:1px; }
+    .risk-bar-mcl::after { content:'MCL'; position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:9px; font-weight:700; color:#c0392b; white-space:nowrap; font-family:'Montserrat',sans-serif; }
+    .alert { border-radius:8px; padding:13px 16px; font-size:13.5px; line-height:1.65; font-weight:600; margin:14px 0; display:flex; gap:10px; align-items:flex-start; }
+    .alert-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+    .alert-red   { background:#fff0ef; border:1px solid #f5b4ae; border-left:4px solid #c0392b; color:#7a1a10; }
+    .alert-amber { background:#fff8ec; border:1px solid #f5d08a; border-left:4px solid #e67e22; color:#7a4800; }
+    .alert-green { background:#edfaf2; border:1px solid #8fdba8; border-left:4px solid #2BB24B; color:#145c27; }
+    .table-wrap { overflow-x:auto; margin:16px 0 6px; border-radius:8px; border:1px solid #d0e4f0; }
+    .data-table { width:100%; border-collapse:collapse; font-size:13px; }
+    .data-table thead tr { background:linear-gradient(90deg,#004f80,#006FAC); }
+    .data-table th { color:#fff; padding:10px 12px; text-align:left; font-family:'Montserrat',sans-serif; font-weight:700; font-size:11px; letter-spacing:0.3px; }
+    .data-table td { padding:9px 12px; border-bottom:1px solid #e8eef4; vertical-align:middle; }
+    .data-table tbody tr:nth-child(even) { background:#f5f8fb; }
+    .data-table tbody tr:last-child td { border-bottom:none; }
+    .compound { font-family:'Montserrat',sans-serif; font-weight:700; font-size:12px; }
+    .badge { display:inline-block; padding:3px 9px; border-radius:20px; font-size:11px; font-weight:700; font-family:'Montserrat',sans-serif; white-space:nowrap; }
+    .badge-red   { background:#fde8e6; color:#b92d20; border:1px solid #f5b4ae; }
+    .badge-amber { background:#fff3d6; color:#955d00; border:1px solid #f5d08a; }
+    .badge-green { background:#e6f9ed; color:#1a7a35; border:1px solid #8fdba8; }
+    .badge-gray  { background:#f0f3f5; color:#666;   border:1px solid #d0d8e0; }
+    .table-note { font-size:11px; color:#888; font-style:italic; padding:8px 4px 0; line-height:1.5; }
+    .bullet { display:flex; gap:10px; margin-bottom:9px; align-items:flex-start; }
+    .bullet-dot { width:20px; height:20px; background:linear-gradient(135deg,#119DD9,#006FAC); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:3px; }
+    .bullet-dot svg { width:10px; height:10px; fill:none; stroke:white; stroke-width:1.5; }
+    .img-block { text-align:center; margin:20px 0; }
+    .img-block img { max-width:100%; height:auto; border-radius:10px; border:1px solid #d0e4f0; box-shadow:0 4px 16px rgba(0,60,100,0.1); display:block; margin:0 auto; }
+    .img-caption { font-size:11px; color:#777; margin-top:8px; font-style:italic; line-height:1.4; }
+    .filter-section { background:linear-gradient(135deg,#e8f6fd 0%,#edfaf2 100%); border:1.5px solid #90cce8; border-left:5px solid #006FAC; border-radius:12px; padding:22px 24px; margin:30px 0; box-shadow:0 4px 18px rgba(0,80,140,0.08); }
+    .filter-section h3 { color:#004f80; font-family:'Montserrat',sans-serif; font-size:16px; font-weight:800; margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+    .filter-section p { margin-bottom:12px; font-size:14px; line-height:1.8; }
+    .filter-section p:last-child { margin-bottom:0; }
+    .filter-compare { display:flex; gap:16px; margin:20px 0; flex-wrap:wrap; }
+    .filter-card { flex:1; min-width:220px; background:#fff; border-radius:10px; padding:16px 18px; border:1.5px solid #c8e2f0; box-shadow:0 2px 10px rgba(0,60,100,0.06); }
+    .fc-title { font-family:'Montserrat',sans-serif; font-weight:800; font-size:13px; color:#004f80; margin-bottom:8px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .fc-badge     { font-size:9px; font-weight:700; background:#2BB24B; color:#fff; padding:2px 7px; border-radius:10px; letter-spacing:0.5px; }
+    .fc-badge-alt { font-size:9px; font-weight:700; background:#119DD9; color:#fff; padding:2px 7px; border-radius:10px; letter-spacing:0.5px; }
+    .filter-card ul { list-style:none; font-size:12.5px; color:#2a3a4a; line-height:1.9; }
+    .filter-card ul li::before { content:'✓  '; color:#2BB24B; font-weight:700; }
+    .filter-card ul li.con::before { content:'✗  '; color:#e74c3c; }
+    hr.section-div { border:none; border-top:1px solid #d0e4f0; margin:18px 0; }
+    .footer { background:linear-gradient(135deg,#003d66,#006FAC); color:#fff; padding:28px 28px 24px; text-align:center; }
+    .footer::before { content:''; display:block; height:4px; background:linear-gradient(90deg,#2BB24B,#119DD9,#2BB24B); margin-bottom:22px; border-radius:2px; }
+    .footer-logo { margin-bottom:16px; }
+    .footer-logo img { height:62px; width:auto; }
+    .thank-you { font-size:14.5px; color:#d8eef9; line-height:1.85; max-width:640px; margin:0 auto; }
+    .disclaimer { font-size:11px; color:#80b8d8; margin-top:16px; font-style:italic; line-height:1.6; }
+    /* ── GRADE BANNER ── */
+    .grade-banner { text-align:center; padding:22px 24px; font-family:'Montserrat',sans-serif; }
+    .grade-label  { font-size:12px; font-weight:700; opacity:0.85; margin-bottom:6px; letter-spacing:.08em; text-transform:uppercase; }
+    .grade-value  { font-size:80px; font-weight:800; line-height:1; }
+    .grade-note   { font-size:12px; opacity:0.70; margin-top:6px; font-style:italic; }
+    .grade-disclaimer { font-size:11px; opacity:0.72; margin-top:8px; font-style:italic; padding:0 16px; }
+    .grade-secondary-row { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:14px; padding:10px 18px; background:rgba(255,255,255,0.15); border-radius:8px; flex-wrap:wrap; }
+    .grade-secondary-label { font-size:11px; font-weight:700; opacity:0.9; letter-spacing:.04em; }
+    .grade-secondary-note  { font-size:11px; opacity:0.78; font-style:italic; }
+    .grade-a-plus  { background:#1a7a3c; color:white; } .grade-a       { background:#2BB24B; color:white; }
+    .grade-a-minus { background:#4db86a; color:white; } .grade-b-plus  { background:#8bc34a; color:white; }
+    .grade-b       { background:#aac224; color:#333;  } .grade-b-minus { background:#cddc39; color:#333;  }
+    .grade-c-plus  { background:#ffe066; color:#333;  } .grade-c       { background:#ffc107; color:#333;  }
+    .grade-c-minus { background:#ff9800; color:white; } .grade-d-plus  { background:#f44336; color:white; }
+    .grade-d       { background:#c0392b; color:white; } .grade-d-minus { background:#922b21; color:white; }
+    .grade-f       { background:#6c3483; color:white; }
+    /* ── CHART SECTIONS ── */
+    .chart-section { background:#fff; border:1px solid #d8e8f2; border-radius:10px; padding:20px 22px; margin:18px 0; box-shadow:0 2px 10px rgba(0,60,100,0.06); }
+    .chart-section h4 { font-family:'Montserrat',sans-serif; color:#004f80; font-size:13px; font-weight:700; margin-bottom:14px; }
+    .chart-wrap { position:relative; max-width:680px; margin:0 auto; }
+    .chart-legend { display:flex; gap:18px; justify-content:center; margin-top:10px; font-size:12px; font-family:'Montserrat',sans-serif; }
+    .legend-dot { width:13px; height:13px; border-radius:3px; display:inline-block; margin-right:5px; vertical-align:middle; }
+    /* ── GRADE SUMMARY ── */
+    .grade-summary { background:#fff; border:1px solid #d8e8f2; border-left:5px solid #004f80; border-radius:10px; padding:20px 24px; margin:28px 0 0; box-shadow:0 2px 10px rgba(0,60,100,0.06); }
+    .grade-summary h3 { font-family:'Montserrat',sans-serif; color:#004f80; font-size:15px; font-weight:700; margin-bottom:10px; }
+    .grade-summary p { font-size:14px; margin-bottom:8px; line-height:1.75; }
+    .grade-summary p:last-child { margin-bottom:0; }
+    .grade-mini { display:inline-block; padding:3px 14px; border-radius:7px; font-family:'Montserrat',sans-serif; font-weight:800; font-size:26px; margin-right:10px; vertical-align:middle; }
+    @media (max-width:600px) { .header-title h1 { font-size:26px; } .stat-row,.filter-compare { flex-direction:column; } .scorecard-grid { grid-template-columns:repeat(2,1fr); } }
+    
+    /* ── Section 10: Filter Recommendation Cards (filter_recommendation.py) ── */
+    .filter-rec-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin: 1.25rem 0 0.75rem; }
+    .filter-rec-grid-2 { grid-template-columns: 1fr 1fr; }
+    .filter-rec-card { border: 3px solid #ccc; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.07); cursor: pointer; transition: box-shadow 0.18s, transform 0.15s; text-decoration: none; color: inherit; }
+    .filter-rec-card:hover { box-shadow: 0 5px 20px rgba(0,0,0,0.14); transform: translateY(-2px); text-decoration: none; }
+    .filter-rec-badge { padding: 0.3rem 0.75rem; font-family: 'Montserrat', sans-serif; font-size: 0.7rem; font-weight: 700; text-align: center; letter-spacing: 0.03em; }
+    .filter-rec-name { font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 800; text-align: center; padding: 0.4rem 0.75rem 0; color: #1a2a3a; }
+    .filter-rec-sketch { text-align: center; padding: 0.5rem 1rem 0.25rem; }
+    .filter-rec-sketch img { max-height: 75px; max-width: 100%; object-fit: contain; }
+    .filter-rec-meta { display: grid; grid-template-columns: auto 1fr; gap: 0.05rem 0.5rem; padding: 0.3rem 0.85rem; font-size: 0.75rem; color: #4a6a8a; border-top: 1px solid #eee; }
+    .frm-label { font-weight: 700; color: #1a2a3a; }
+    .filter-rec-blurb { font-size: 0.78rem; color: #2a3a4a; line-height: 1.5; padding: 0.35rem 0.85rem 0.7rem; border-top: 1px solid #eee; margin-top: auto; }
+    .filter-rec-note { font-size: 0.78rem; color: #4a6a8a; text-align: center; margin-top: 0.5rem; }
+    @media (max-width: 680px) { .filter-rec-grid, .filter-rec-grid-2 { grid-template-columns: 1fr; } }
+
+    @media print { body { background:#fff; } .page-wrap { box-shadow:none; margin:0; border-radius:0; } }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="header">
+    <div class="header-top">
+      <div>
+        <span class="report-badge">Quick Look Report</span>
+        <span class="site-name">TownWaterCheck.com</span>
+      </div>
+      <div class="logo-wrap"><img src="images/Logo-TWC.png" alt="TownWaterCheck.com" /></div>
+    </div>
+    <div class="header-body">
+      <div class="header-title">
+        <h1>Tallahassee, FL <span class="county">Leon County</span></h1>
+        <div class="subtitle">Tap Water Quality Analysis &nbsp;&middot;&nbsp; Generated May 2026</div>
+      </div>
+    </div>
+    <div class="data-banner">
+      &#128200; Data sources: <span>EPA, state and local public water system data sources.</span>
+    </div>
+  </div>
+
+  <div class="grade-banner grade-c-plus">
+    <div class="grade-label">Preliminary Tap Water Quality Grade</div>
+    <div class="grade-value">C+</div>
+    <div class="grade-note">Full analysis coming soon in our Deep Dive report</div>
+    <div class="grade-disclaimer">Note that all conclusions represent our opinion and we recognize that others may reach different conclusions. Our grade reflects tap water quality &mdash; not the performance of the water supplier.</div>
+  </div>
+
+  <div class="content">
+
+    <div class="intro-box">
+      Here is the latest tap water report for <strong>Tallahassee, FL</strong>, in which we estimate
+      the data is about <strong>95%+ accurate</strong>. Look for our forthcoming <strong>Deep Dive Report</strong>
+      for even greater accuracy and depth. Check with local sources for additional information.
+    </div>
+
+    <div class="scorecard">
+      <div class="scorecard-title">&#9889; At-a-Glance Summary</div>
+      <div class="scorecard-grid">
+        <div class="sc-item"><span class="sc-dot sc-blue"></span>Water Sources: 27 deep Floridan Aquifer groundwater wells</div>
+        <div class="sc-item"><span class="sc-dot sc-green"></span>Geology: Floridan Aquifer &mdash; naturally filtered limestone; generally clean</div>
+        <div class="sc-item"><span class="sc-dot sc-red"></span>PFAS: PFOS above 2024 EPA standard at one well &mdash; AFFF foam source</div>
+        <div class="sc-item"><span class="sc-dot sc-amber"></span>PFAS vs. Limits: One well at 197% of EPA MCL; system avg well below</div>
+        <div class="sc-item"><span class="sc-dot sc-green"></span>Heavy Metals: Arsenic and chromium-6 trace only &mdash; well within limits</div>
+        <div class="sc-item"><span class="sc-dot sc-green"></span>Other Contaminants: TTHMs, HAA5, nitrate, radium all well within limits</div>
+        <div class="sc-item"><span class="sc-dot sc-green"></span>Violations: No health-based violations on record</div>
+        <div class="sc-item"><span class="sc-dot sc-amber"></span>Fluoride: Not fluoridated &mdash; FL SB700 banned fluoride addition (2025)</div>
+        <div class="sc-item"><span class="sc-dot sc-blue"></span>Infrastructure: PFAS treatment response underway; PFOS well being addressed</div>
+      </div>
+    </div>
+
+    <div class="map-wrap">
+      <iframe title="Map of Tallahassee, FL"
+        src="https://maps.google.com/maps?q=Tallahassee+FL&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8 8 4 12.5 4 16a8 8 0 0016 0c0-3.5-4-8-8-14z"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 1</span>
+        <span class="section-title">Where does Tallahassee&rsquo;s tap water come from?</span>
+      </div>
+    </div>
+    <div class="verdict verdict-blue"><span class="verdict-dot"></span>27 deep groundwater wells drilled into the Floridan Aquifer</div>
+    <div class="card">
+      <p>Tallahassee&rsquo;s tap water comes entirely from <strong>groundwater</strong> &mdash;
+      specifically from <strong>27 deep wells</strong> drilled into the
+      <strong>Upper Floridan Aquifer</strong>, one of the world&rsquo;s largest and most productive
+      aquifer systems. Unlike surface water systems that draw from rivers or reservoirs,
+      Tallahassee&rsquo;s water has been naturally filtered through hundreds of feet of Florida
+      limestone before reaching the wellhead.</p>
+      <p>Water from the wells undergoes treatment before distribution:</p>
+      <ul>
+        <li><strong>Disinfection</strong> &mdash; chlorine kills bacteria and viruses in the distribution system</li>
+        <li><strong>Chlorine dioxide treatment</strong> &mdash; used at some wells to minimize disinfection byproduct formation</li>
+        <li><strong>Carbon filtration</strong> &mdash; six wells use granular activated carbon to remove trace organics</li>
+        <li><strong>Greensand filtration</strong> &mdash; one well uses greensand to remove iron and manganese</li>
+        <li><strong>pH adjustment</strong> &mdash; to optimize corrosion control and water stability</li>
+      </ul>
+      <p>Average water hardness is approximately 150 mg/L (hard water) at a pH of ~7.5 &mdash;
+      reflecting the limestone geology of the Floridan Aquifer.</p>
+            <div class="img-block"><img src="images/Water Sources.png" alt="Diagram of groundwater well sources" style="max-width:560px;"/><div class="img-caption">Tallahassee draws from 27 deep wells in the Floridan Aquifer — one of the world's largest groundwater systems</div></div>
+      <p style="font-size:0.88rem;color:#4a6a8a;">Source type: Groundwater (Floridan Aquifer)
+      &nbsp;|&nbsp; PWS ID: FL1370655 &nbsp;|&nbsp; Wells: 27 active &nbsp;|&nbsp; Leon County, FL</p>
+    </div>
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 2</span>
+        <span class="section-title">Why do we even care what&rsquo;s in our tap water?</span>
+      </div>
+    </div>
+    <div class="verdict verdict-blue"><span class="verdict-dot"></span>The water we drink is a primary building block of our long-term health</div>
+    <div class="card">
+      <p>Just like the air we breathe and the food we eat, the water we drink is a primary building block of our long-term health. While municipal systems meet basic standards, many &ldquo;forever chemicals&rdquo; (aka PFAS) and industrial byproducts aren&rsquo;t fully regulated yet, meaning they can build up in your body over time.</p>
+      <p>The good news? You don&rsquo;t need a massive renovation to protect yourself. There are tangible, low-cost filter upgrades available right now that deliver high-quality water at 1/1,000 the cost of bottled water. It&rsquo;s the most convenient and eco-friendly &mdash; no more lugging heavy plastic bottles from the store &mdash; and most affordable health upgrade you can make today.</p>
+      <div class="img-block"><img src="images/Family Drinking Water from Glasses.png" alt="Family drinking tap water from glasses" style="max-width:560px;"/><div class="img-caption">Clean, healthy tap water &mdash; the most affordable and eco-friendly health upgrade you can make</div></div>
+    </div>
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 3</span>
+        <span class="section-title">Local geology and nearby industry &mdash; effect on tap water</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>Floridan Aquifer limestone geology &mdash; naturally clean; AFFF foam at city Fire Training Division is the PFAS source</div>
+    <div class="card">
+      <p>Tallahassee sits above the <strong>Floridan Aquifer System</strong> &mdash; a vast,
+      highly productive carbonate (limestone) aquifer spanning much of Florida, Georgia, Alabama,
+      and South Carolina. The aquifer&rsquo;s limestone geology provides exceptional natural filtration:</p>
+      <ul>
+        <li><strong>Karst terrain:</strong> The limestone is riddled with fractures, conduits, and caves
+          that allow water to travel relatively quickly. While this provides natural filtration, it also
+          means contaminants introduced at the surface can reach wells faster than in other geological
+          settings.</li>
+        <li><strong>Natural mineral content:</strong> Limestone dissolves into the water as it
+          percolates through, producing naturally hard water with elevated calcium and magnesium.
+          This contributes to the trace arsenic (0.404 ppb) and chromium-6 (0.860 ppb) detected
+          at very low levels &mdash; both well within EPA limits.</li>
+      </ul>
+            <div class="alert alert-amber"><span class="alert-icon">&#8505;</span><span><strong>PFAS source identified &mdash; Tallahassee Fire Training Division.</strong> Historical use of AFFF (Aqueous Film-Forming Foam &mdash; a firefighting chemical containing PFAS) at the city&rsquo;s own fire training facility is confirmed as the primary source of PFAS contamination in one of Tallahassee&rsquo;s 27 wells. PFOA and PFOS concentrations in groundwater at the training site exceed provisional cleanup target levels. The City of Tallahassee has filed a lawsuit against AFFF manufacturers to recover remediation costs.</span></div>
+      <p>Tallahassee International Airport also historically used AFFF in aircraft emergency response
+      operations. The city is conducting ongoing source assessment and has taken proactive steps
+      to minimize customer exposure from the affected well.</p>
+    </div>
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 4</span>
+        <span class="section-title">PFAS (&ldquo;Forever Chemicals&rdquo;) &mdash; overview and findings</span>
+      </div>
+    </div>
+    <div class="verdict verdict-red"><span class="verdict-dot"></span>PFOS above the 2024 EPA federal standard at one of 27 wells &mdash; source is city&rsquo;s own fire training facility</div>
+    <div class="card">
+      <p><strong>PFAS (&ldquo;Forever Chemicals&rdquo;)</strong> &mdash; Per- and Polyfluoroalkyl Substances &mdash;
+      are thousands of synthetic chemicals that do not break down in the environment or in the
+      human body. Chronic exposure is linked to immune dysfunction, thyroid disruption, liver and
+      kidney effects, and increased cancer risk.</p>
+            <div class="alert alert-red"><span class="alert-icon">&#9888;</span><span><strong>PFAS ("Forever Chemicals") detected above the 2024 EPA federal standard at one Tallahassee well.</strong> UCMR5 monitoring (2024) found PFOS (Perfluorooctane sulfonate) at <strong>7.9 ppt</strong> (parts per trillion &mdash; roughly one drop in 20 Olympic-size swimming pools) at one of the city&rsquo;s 27 wells &mdash; nearly twice the 2024 EPA MCL (Maximum Contaminant Level &mdash; the legally enforceable upper limit) of 4 ppt. The remaining 26 wells show no exceedance.</span></div>
+      <p>The <strong>2024 EPA MCL is 4 ppt for PFOS and PFOA</strong>, with a federal compliance
+      deadline of <strong>April 2029</strong>. The city is actively responding: optimizing well
+      operation, researching treatment options (likely granular activated carbon or high-pressure
+      membranes), and pursuing legal action against foam manufacturers.</p>
+            <div class="img-block"><img src="images/PFAS Sources.png" alt="Diagram of PFAS sources including firefighting foam" style="max-width:560px;"/><div class="img-caption">PFAS enter groundwater from firefighting foam (AFFF) used at fire training facilities and airports</div></div>
+    </div>
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 5</span>
+        <span class="section-title">PFAS vs. legal limits &mdash; the numbers</span>
+      </div>
+    </div>
+    <div class="verdict verdict-amber"><span class="verdict-dot"></span>One well at 197% of PFOS EPA MCL &mdash; 26 of 27 wells below the standard</div>
+    <div class="card">
+      <div class="stat-row">
+        <div class="stat-card stat-red"><div class="stat-value">7.9</div><div class="stat-label">PFOS ppt &mdash; affected well</div><div class="stat-sub">EPA MCL: 4 ppt &nbsp;|&nbsp; 197% of limit</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">0.319</div><div class="stat-label">PFOS ppt &mdash; system avg</div><div class="stat-sub">Well below 4 ppt EPA MCL</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">0.146</div><div class="stat-label">PFHxS ppt &mdash; system</div><div class="stat-sub">EPA MCL: 10 ppt &nbsp;|&nbsp; 1.5% of limit</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">26 of 27</div><div class="stat-label">Wells below EPA MCL</div><div class="stat-sub">One well under active management</div></div>
+      </div>
+      <div class="chart-section">
+        <h4>PFAS Levels vs. 2024 EPA MCL &mdash; % of Limit (Worst-Case Well)</h4>
+        <div class="chart-wrap"><canvas id="chart-pfas"></canvas></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Compound</th><th>Worst-Case Well</th><th>System Avg</th><th>2024 EPA MCL</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="compound">PFOS</td>
+              <td><span class="badge badge-red">7.9 ppt</span></td>
+              <td>0.319 ppt</td><td>4 ppt</td>
+              <td><span class="badge badge-red">&#9888; One well above MCL</span></td>
+            </tr>
+            <tr>
+              <td class="compound">PFHxS</td>
+              <td colspan="2">0.146 ppt (system)</td><td>10 ppt</td>
+              <td><span class="badge badge-green">Below MCL</span></td>
+            </tr>
+            <tr>
+              <td class="compound">PFBS</td>
+              <td colspan="2">0.067 ppt (system)</td><td>None</td>
+              <td><span class="badge badge-gray">Unregulated</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Source: UCMR5 federal monitoring program (2024). System average is across all 27 active wells.
+      Compliance with the 2024 EPA standard is required by April 2029. City is actively
+      managing the affected well and researching treatment options.</p>
+    </div>
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 6</span>
+        <span class="section-title">Heavy metals &mdash; arsenic, chromium &amp; lead</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>No significant heavy metal concerns &mdash; all detected levels well within EPA limits</div>
+    <div class="card">
+            <div class="alert alert-green"><span class="alert-icon">&#10003;</span><span>Tallahassee&rsquo;s deep Floridan Aquifer groundwater shows only trace heavy metal detections &mdash; all substantially below EPA limits. Lead is not flagged as a concern for this deep-well system.</span></div>
+      <div class="stat-row">
+        <div class="stat-card stat-green"><div class="stat-value">0.404 ppb</div><div class="stat-label">Arsenic</div><div class="stat-sub">EPA MCL: 10 ppb &nbsp;|&nbsp; 4% of limit</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">0.860 ppb</div><div class="stat-label">Chromium-6</div><div class="stat-sub">No EPA MCL &nbsp;|&nbsp; Naturally occurring</div></div>
+        <div class="stat-card stat-amber"><div class="stat-value">0.591 ppb</div><div class="stat-label">Tetrachloroethylene (PCE)</div><div class="stat-sub">EPA MCL: 5 ppb &nbsp;|&nbsp; 12% of limit</div></div>
+        <div class="stat-card stat-green"><div class="stat-value">&lt;1 ppb</div><div class="stat-label">Lead (est.)</div><div class="stat-sub">No flagged concern for this system</div></div>
+      </div>
+      <div class="chart-section">
+        <h4>Heavy Metals vs. EPA Limits &mdash; % of Limit</h4>
+        <div class="chart-wrap"><canvas id="chart-metals"></canvas></div>
+      </div>
+      <p><strong>Arsenic (0.404 ppb):</strong> Naturally occurring trace levels from the limestone
+      geology, far below the 10 ppb EPA MCL. No health concern at this level.</p>
+      <p><strong>Chromium-6 (0.860 ppb):</strong> Detected at trace levels; no federal EPA MCL
+      for hexavalent chromium specifically. Naturally occurring in the aquifer geology.</p>
+      <p><strong>Tetrachloroethylene / PCE (0.591 ppb):</strong> A chlorinated solvent, likely
+      from historical dry cleaning or industrial operations. At 12% of the 5 ppb MCL, it is
+      not an immediate concern but worth monitoring.</p>
+      <p class="table-note">Lead is not specifically flagged for Tallahassee&rsquo;s deep groundwater system. If your home
+      was built before 1986, running the tap 30 seconds before drinking is always a reasonable precaution.</p>
+    </div>
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 7</span>
+        <span class="section-title">Other contaminants &mdash; DBPs, nitrate, radium &amp; uranium</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>All other contaminants well within EPA limits &mdash; one of the cleaner profiles in this category</div>
+    <div class="card">
+      <p>Beyond PFAS, Tallahassee&rsquo;s water profile for other regulated contaminants is
+      notably clean &mdash; a reflection of the naturally excellent Floridan Aquifer source water.</p>
+      <div class="chart-section">
+        <h4>Other Contaminants vs. EPA Limits &mdash; % of Limit</h4>
+        <div class="chart-wrap"><canvas id="chart-other"></canvas></div>
+      </div>
+      <ul>
+        <li><strong>Total Trihalomethanes (TTHMs): 6.24 ppb</strong> &mdash; just 8% of the 80 ppb MCL.
+          TTHMs form when chlorine reacts with organic matter; Tallahassee&rsquo;s low level reflects
+          the relatively low organic content of deep aquifer water.</li>
+        <li><strong>HAA5 (Haloacetic acids): 3.09 ppb</strong> &mdash; 5% of the 60 ppb MCL. Similarly low
+          for the same reason.</li>
+        <li><strong>Nitrate: 0.281 ppm</strong> &mdash; just 2.8% of the 10 ppm MCL. Very low
+          concern; Tallahassee&rsquo;s deep wells are well-protected from agricultural runoff.</li>
+        <li><strong>Radium: 0.09 pCi/L</strong> &mdash; just 1.8% of the 5 pCi/L MCL. The Floridan
+          Aquifer&rsquo;s limestone geology produces far less radium than New Jersey&rsquo;s sandstone
+          formations.</li>
+        <li><strong>Uranium: 0.47 pCi/L</strong> &mdash; well below the 20 pCi/L MCL. Trace
+          naturally-occurring levels consistent with the carbonate geology.</li>
+      </ul>
+    </div>
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 8</span>
+        <span class="section-title">Violations &amp; regulatory history</span>
+      </div>
+    </div>
+    <div class="verdict verdict-green"><span class="verdict-dot"></span>No health-based violations &mdash; PFOS exceedance not yet enforceable until 2029</div>
+    <div class="card">
+            <div class="alert alert-green"><span class="alert-icon">&#10003;</span><span><strong>No health-based regulatory violations on record.</strong> Tallahassee&rsquo;s water meets all currently enforceable federal and Florida state standards. The PFOS detection at one well at 7.9 ppt exceeds the 2024 EPA standard, but federal enforcement does not begin until April 2029.</span></div>
+            <div class="bullet"><span class="bullet-dot"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 3L8 2"/></svg></span><span><strong>PFAS status:</strong> The PFOS detection at 7.9 ppt at one well exceeds the 2024 EPA MCL of 4 ppt, but is not a current regulatory violation &mdash; the compliance deadline is April 2029. The City is taking proactive steps well ahead of that deadline, including well optimization and treatment research.</span></div>
+            <div class="bullet"><span class="bullet-dot"><svg viewBox="0 0 10 10"><path d="M2 5l2.5 3L8 2"/></svg></span><span><strong>PFAS lawsuit filed:</strong> The City of Tallahassee has filed legal action against AFFF (firefighting foam) manufacturers to recover costs associated with PFAS contamination from the city&rsquo;s Fire Training Division. This reflects acknowledgment of the source and commitment to remediation.</span></div>
+      <p class="table-note">A history of clean compliance &mdash; no lead action level exceedances, no MCL violations
+      for regulated contaminants, and no biological contamination events on record for this system.</p>
+    </div>
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20V10l8-8 8 8v10M10 20v-6h4v6"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 9</span>
+        <span class="section-title">Fluoride &mdash; is Tallahassee&rsquo;s water fluoridated?</span>
+      </div>
+    </div>
+    <div class="verdict verdict-amber"><span class="verdict-dot"></span>No longer fluoridated &mdash; Florida Senate Bill 700 banned fluoride addition statewide in spring 2025</div>
+    <div class="card">
+            <div class="alert alert-amber"><span class="alert-icon">&#8505;</span><span><strong>Tallahassee&rsquo;s water is no longer fluoridated.</strong> In spring 2025, the Florida Legislature passed Senate Bill 700 (SB700), which bans the addition of fluoride to public water systems statewide. The City of Tallahassee has complied and no longer adds fluoride. This removes a public health benefit that was in place for decades.</span></div>
+      <p>Previously, Tallahassee fluoridated its water at approximately 0.7 ppm &mdash; the CDC-recommended
+      level for dental caries prevention. The natural fluoride level in the Floridan Aquifer is
+      typically very low, so without active addition, the fluoride benefit is negligible.</p>
+      <p><strong>What this means for residents:</strong></p>
+      <ul>
+        <li><strong>Children:</strong> Consult your dentist about fluoride varnish treatments or
+          supplements. The protective effect of community water fluoridation for children is
+          well-established by decades of public health evidence.</li>
+        <li><strong>All residents:</strong> Fluoride toothpaste becomes more important when tap
+          water is not fluoridated.</li>
+        <li><strong>RO filter users:</strong> RO removes remaining trace fluoride. With Tallahassee
+          no longer fluoridating, this is less of a concern than in systems that actively fluoridate
+          &mdash; but fluoride toothpaste remains advisable.</li>
+      </ul>
+            <div class="img-block"><img src="images/Fluoride Teeth Image.png" alt="Fluoride and dental health illustration" style="max-width:560px;"/><div class="img-caption">With Florida's fluoride ban in effect, fluoride toothpaste is more important than ever for Tallahassee residents</div></div>
+    </div>
+    <div class="section-header">
+      <div class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+      <div class="section-meta">
+        <span class="section-num-label">Question 10</span>
+        <span class="section-title">Infrastructure &mdash; PFAS treatment response &amp; well management</span>
+      </div>
+    </div>
+    <div class="verdict verdict-blue"><span class="verdict-dot"></span>Active PFAS response underway &mdash; well optimization and treatment planning ahead of 2029 deadline</div>
+    <div class="card">
+            <div class="alert alert-green"><span class="alert-icon">&#10003;</span><span><strong>Tallahassee&rsquo;s infrastructure is well-maintained</strong> for a city of its size. The 27-well Floridan Aquifer system provides redundancy and resilience. No lead service line crisis. The PFAS situation at one well is the primary infrastructure focus.</span></div>
+      <p><strong>PFAS treatment response:</strong></p>
+      <ul>
+        <li><strong>Well optimization:</strong> The City is actively managing distribution flow to
+          minimize contribution from the PFOS-affected well to the overall system.</li>
+        <li><strong>Treatment research:</strong> Granular Activated Carbon (GAC) and high-pressure
+          membrane systems are the established technologies for PFAS removal from groundwater.
+          Treatment planning is underway for the affected well.</li>
+        <li><strong>2029 compliance deadline:</strong> Federal enforcement of the 4 ppt PFOS standard
+          begins April 2029. Tallahassee is on track to comply well ahead of this deadline.</li>
+        <li><strong>Legal recovery:</strong> The city&rsquo;s lawsuit against AFFF manufacturers
+          seeks to recover remediation costs from the parties responsible for the contamination.</li>
+      </ul>
+      <p><strong>Lead service lines:</strong> No lead service line crisis reported for Tallahassee.
+      The Floridan Aquifer groundwater is naturally non-corrosive at pH 7.5, reducing lead leaching
+      risk from any legacy plumbing fixtures. The city complies with EPA&rsquo;s Lead and Copper Rule.</p>
+      <p>For detailed capital improvement plans and treatment timeline specifics, see our Deep Dive
+      report when available.</p>
+    </div>
+
+    <div class="grade-summary">
+      <h3>Why Tallahassee Received a <span class="grade-mini grade-c-plus" style="background:#ffe066;color:#333;">C+</span> Grade</h3>
+      <p><strong>Main concern &mdash; PFAS at one well:</strong></p>
+      <ul>
+        <li><strong>PFOS above the 2024 EPA federal standard at one well:</strong>
+          One of Tallahassee&rsquo;s 27 Floridan Aquifer wells tested at <strong>7.9 ppt PFOS</strong>
+          &mdash; nearly twice the EPA&rsquo;s 2024 MCL (Maximum Contaminant Level &mdash; the legally
+          enforceable upper limit) of 4 ppt. The contamination traces to the city&rsquo;s own
+          Fire Training Division, where AFFF ("forever chemical") firefighting foam was historically
+          used. Tallahassee has filed suit against foam manufacturers and is actively addressing the
+          affected well.</li>
+        <li><strong>Fluoride removed by state law:</strong> Florida Senate Bill 700, signed in spring
+          2025, bans fluoride addition to public water supplies statewide. Tallahassee &mdash;
+          previously fluoridated &mdash; no longer adds fluoride. This removes a proven dental
+          health benefit, particularly for children.</li>
+      </ul>
+      <p><strong>Working strongly in Tallahassee&rsquo;s favor:</strong> The Floridan Aquifer is
+      one of the world&rsquo;s cleanest large groundwater systems. Lead, arsenic, radium, nitrate,
+      TTHMs, and HAA5 are all well below EPA limits. No health-based regulatory violations on record.
+      The PFAS exceedance is limited to one of 27 wells, and the city is actively optimizing water
+      flow and planning treatment. Compliance is required by April 2029.</p>
+    </div>
+
+    <div id="filters" class="filter-section">
+      <h3>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#004f80"><path d="M3 4a1 1 0 011-1h16a1 1 0 01.8 1.6l-6.8 9V21l-4-2v-6.4L3.2 5.6A1 1 0 013 4z"/></svg>
+        Our Tap Water Filter Recommendation for Tallahassee, FL
+      </h3>
+      <div class="filter-rec-grid">
+        <a class="filter-rec-card" href="/optimal-water-filter/pitcher/?step=1&pfas=exceeded&fluoride=no&muni=Tallahassee%2C+FL" style="border-color:#ffc107;">
+          <div class="filter-rec-badge" style="background:#ffc107;color:#000;">Rec. with Reservations</div>
+          <div class="filter-rec-name">Pitcher</div>
+          <div class="filter-rec-sketch"><img src="/optimal-water-filter/images/pitcher-sketch.png" alt="Pitcher" /></div>
+          <div class="filter-rec-meta">
+            <span class="frm-label">Cost:</span><span>Moderate</span>
+            <span class="frm-label">Install:</span><span>None</span>
+            <span class="frm-label">Maint:</span><span>Low</span>
+          </div>
+          <div class="filter-rec-blurb">PFAS in your water exceeds 2024 EPA limits. You need an NSF/ANSI 473-certified pitcher specifically — most standard pitchers do not remove PFAS.</div>
+        </a>
+        <a class="filter-rec-card" href="/optimal-water-filter/contaminant-matched/?step=1&pfas=exceeded&fluoride=no&muni=Tallahassee%2C+FL" style="border-color:#1a6b35;">
+          <div class="filter-rec-badge" style="background:#1a6b35;color:#fff;">Strongly Recommended</div>
+          <div class="filter-rec-name">Under-Sink – Targeted</div>
+          <div class="filter-rec-sketch"><img src="/optimal-water-filter/images/undersink-sketch.png" alt="Under-Sink – Targeted" /></div>
+          <div class="filter-rec-meta">
+            <span class="frm-label">Cost:</span><span>Medium</span>
+            <span class="frm-label">Install:</span><span>Medium</span>
+            <span class="frm-label">Maint:</span><span>Modest</span>
+          </div>
+          <div class="filter-rec-blurb">PFAS exceeds EPA limits. NSF/ANSI 473-certified under-sink removes PFAS while preserving fluoride — use if RO installation is not feasible.</div>
+        </a>
+        <a class="filter-rec-card" href="/optimal-water-filter/reverse-osmosis/?step=1&pfas=exceeded&fluoride=no&muni=Tallahassee%2C+FL" style="border-color:#1a6b35;">
+          <div class="filter-rec-badge" style="background:#1a6b35;color:#fff;">Strongly Recommended</div>
+          <div class="filter-rec-name">Reverse Osmosis (RO)</div>
+          <div class="filter-rec-sketch"><img src="/optimal-water-filter/images/ro-sketch.png" alt="Reverse Osmosis (RO)" /></div>
+          <div class="filter-rec-meta">
+            <span class="frm-label">Cost:</span><span>Substantial</span>
+            <span class="frm-label">Install:</span><span>Substantial</span>
+            <span class="frm-label">Maint:</span><span>Substantial</span>
+          </div>
+          <div class="filter-rec-blurb">PFAS in your water exceeds 2024 EPA limits. RO removes over 95% of PFAS compounds. Requires remineralization and UV stages.</div>
+        </a>
+      </div>
+      <p class="filter-rec-note">Verify certifications at <a href="https://www.nsf.org/certified-products" target="_blank" rel="noopener">nsf.org/certified-products</a> before purchasing. Click any card for a detailed buying guide matched to your water profile.</p>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo"><img src="images/Logo-TWC.png" alt="TownWaterCheck.com"/></div>
+    <div class="thank-you">
+      <p>Thank you for reading our report. We hope the TownWaterCheck.com <strong style="color:#2BB24B;">Quick Look Report</strong> has proven helpful. Keep an eye out for our <strong style="color:#2BB24B;">Deep Dive Report</strong> for even greater accuracy and depth.</p>
+      <br/>
+      <p>TownWaterCheck.com wishes you a <strong>healthy and informed life</strong> and a <strong>cleaner, more beautiful planet.</strong></p>
+    </div>
+    <div class="disclaimer">All conclusions represent our opinion; others may reach different conclusions. Our grade reflects tap water quality &mdash; not the performance of the water supplier. Data estimated 95%+ accurate &mdash; for definitive information consult local water quality authorities and your most recent Consumer Confidence Report (CCR).<br/><br/>
+      <ol style="text-align:left;padding-left:20px;margin:6px 0;line-height:1.85;">
+        <li>Relatively recent discoveries that even miniscule ppt (parts per trillion) levels of PFAS are harmful, and the resulting legislation, have created a very challenging situation for water systems as they work towards compliance.</li>
+        <li>The influence of contaminants on health generally relates to chronic, long-term, not acute or immediate effects. We make no claims, positive or negative, regarding tap water safety.</li>
+        <li>The information contained in this report may not reflect the views of our advisors.</li>
+        <li>Please contact TownWaterCheck for any errors or omissions.</li>
+        <li>For purposes of consistency, we generally use EPA contaminant limits throughout this report, but may periodically cite state or local limits.</li>
+      </ol><br/>
+      &copy; TownWaterCheck.com &nbsp;&middot;&nbsp; Tallahassee, FL Quick Look Report &nbsp;&middot;&nbsp; May 2026</div>
+  </footer>
+
+</div>
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+
+    (function() {
+      var el = document.getElementById('chart-pfas');
+      if (!el) return;
+      new Chart(el, {
+        type: 'bar',
+        data: { labels: ["PFOS"], datasets: [{ data: [191.2], backgroundColor: ["#e74c3c"], borderColor: ["#e74c3c"], borderWidth: 1, barPercentage: 0.55 }] },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: ['Tallahassee, FL – PFAS (Forever Chem.)', '% of EPA Limits (Based on Samples Taken in 2024)'], font: { family: 'Montserrat', size: 12, weight: '700' }, color: '#004f80', padding: { bottom: 14 } },
+            annotation: { annotations: { limit100: { type: 'line', yMin: 100, yMax: 100, borderColor: '#333', borderWidth: 1.5, borderDash: [6,4],
+              label: { display: true, content: '100% = EPA Limit', position: 'end', font: { size: 10 }, backgroundColor: 'rgba(255,255,255,0.85)', color: '#333' } } } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 226, title: { display: true, text: '% of EPA Limit', font: { family: 'Montserrat', size: 11 } }, ticks: { callback: function(v) { return v + '%'; } } },
+            x: { ticks: { font: { family: 'Montserrat', size: 11 } } }
+          }
+        },
+        plugins: [{ id: 'barLabels', afterDatasetsDraw: function(chart) {
+          var ctx2 = chart.ctx, meta = chart.getDatasetMeta(0);
+          chart.data.datasets[0].data.forEach(function(val, i) {
+            var bar = meta.data[i];
+            ctx2.save(); ctx2.font = 'bold 11px Montserrat,sans-serif';
+            ctx2.fillStyle = '#333'; ctx2.textAlign = 'center';
+            ctx2.fillText(Math.round(val) + '%', bar.x, bar.y - 6); ctx2.restore();
+          });
+        } }]
+      });
+    })();
+    (function() {
+      var el = document.getElementById('chart-metals');
+      if (!el) return;
+      new Chart(el, {
+        type: 'bar',
+        data: { labels: ["Arsenic", "Chromium", "PCE"], datasets: [{ data: [20.7, 0.9, 11.8], backgroundColor: ["#2BB24B", "#2BB24B", "#2BB24B"], borderColor: ["#2BB24B", "#2BB24B", "#2BB24B"], borderWidth: 1, barPercentage: 0.55 }] },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: ['Tallahassee, FL – Heavy Metals', '% of EPA Limits (Based on Samples Taken in 2024)'], font: { family: 'Montserrat', size: 12, weight: '700' }, color: '#004f80', padding: { bottom: 14 } },
+            annotation: { annotations: { limit100: { type: 'line', yMin: 100, yMax: 100, borderColor: '#333', borderWidth: 1.5, borderDash: [6,4],
+              label: { display: true, content: '100% = EPA Limit', position: 'end', font: { size: 10 }, backgroundColor: 'rgba(255,255,255,0.85)', color: '#333' } } } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 115, title: { display: true, text: '% of EPA Limit', font: { family: 'Montserrat', size: 11 } }, ticks: { callback: function(v) { return v + '%'; } } },
+            x: { ticks: { font: { family: 'Montserrat', size: 11 } } }
+          }
+        },
+        plugins: [{ id: 'barLabels', afterDatasetsDraw: function(chart) {
+          var ctx2 = chart.ctx, meta = chart.getDatasetMeta(0);
+          chart.data.datasets[0].data.forEach(function(val, i) {
+            var bar = meta.data[i];
+            ctx2.save(); ctx2.font = 'bold 11px Montserrat,sans-serif';
+            ctx2.fillStyle = '#333'; ctx2.textAlign = 'center';
+            ctx2.fillText(Math.round(val) + '%', bar.x, bar.y - 6); ctx2.restore();
+          });
+        } }]
+      });
+    })();
+    (function() {
+      var el = document.getElementById('chart-other');
+      if (!el) return;
+      new Chart(el, {
+        type: 'bar',
+        data: { labels: ["TTHMs", "HAA5", "Nitrate", "Radium", "Uranium"], datasets: [{ data: [7.8, 5.1, 2.8, 1.8, 2.4], backgroundColor: ["#2BB24B", "#2BB24B", "#2BB24B", "#2BB24B", "#2BB24B"], borderColor: ["#2BB24B", "#2BB24B", "#2BB24B", "#2BB24B", "#2BB24B"], borderWidth: 1, barPercentage: 0.55 }] },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            title: { display: true, text: ['Tallahassee, FL – Other Contaminants', '% of EPA Limits (Based on Samples Taken in 2024)'], font: { family: 'Montserrat', size: 12, weight: '700' }, color: '#004f80', padding: { bottom: 14 } },
+            annotation: { annotations: { limit100: { type: 'line', yMin: 100, yMax: 100, borderColor: '#333', borderWidth: 1.5, borderDash: [6,4],
+              label: { display: true, content: '100% = EPA Limit', position: 'end', font: { size: 10 }, backgroundColor: 'rgba(255,255,255,0.85)', color: '#333' } } } }
+          },
+          scales: {
+            y: { beginAtZero: true, max: 115, title: { display: true, text: '% of EPA Limit', font: { family: 'Montserrat', size: 11 } }, ticks: { callback: function(v) { return v + '%'; } } },
+            x: { ticks: { font: { family: 'Montserrat', size: 11 } } }
+          }
+        },
+        plugins: [{ id: 'barLabels', afterDatasetsDraw: function(chart) {
+          var ctx2 = chart.ctx, meta = chart.getDatasetMeta(0);
+          chart.data.datasets[0].data.forEach(function(val, i) {
+            var bar = meta.data[i];
+            ctx2.save(); ctx2.font = 'bold 11px Montserrat,sans-serif';
+            ctx2.fillStyle = '#333'; ctx2.textAlign = 'center';
+            ctx2.fillText(Math.round(val) + '%', bar.x, bar.y - 6); ctx2.restore();
+          });
+        } }]
+      });
+    })();
+  });
+  </script>
+</body>
+</html>
